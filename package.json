@@ -1,5 +1,5 @@
 {
   "dependencies": {
-    "@webtui/css": "^0.1.9"
+    "@webtui/plugin-nf": "^0.1.2"
   }
 }

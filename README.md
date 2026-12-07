@@ -1,38 +1,36 @@
-# Terminal Portfolio
+# CRT Terminal Portfolio
 
-A terminal-inspired personal portfolio designed to present engineering work with a clean, memorable interface. The experience blends a retro command-line aesthetic with responsive layout, project showcases, and theme-aware visual styling.
+An interactive, `fastfetch`-inspired CRT terminal portfolio built with plain HTML, CSS, JavaScript, and `@webtui/plugin-nf` Nerd Font glyphs.
 
-## Overview
+## Features
 
-This portfolio is built as a single-page web experience with a workspace-style navigation model. It features a boot sequence, fixed chrome bars, themed section panels, and a custom ASCII hero header for a strong visual identity.
+- **CRT Monitor Effect** — Barrel-curved screen and text (`#crt-barrel` SVG `feDisplacementMap`), scanlines, vignette, chromatic phosphor glow, and per-frame static noise.
+- **Custom In-Screen Retro Cursor** — Pixel arrow, pointing hand, and I-beam cursor distorted inside the CRT screen space.
+- **Interactive Shell** — Supports `fastfetch`, `ls`, `cat <file>`, `help`, `contact`, `resume`, `theme`, `sfx`, `clear`, custom commands from `info.md`, `ArrowUp`/`ArrowDown` history, and `Tab` autocomplete.
+- **Mechanical Keyboard Audio** — Synthesized tactile switch clicks via the Web Audio API (toggleable with `sfx`).
+- **Colorschemes** — Click the ASCII art (or run `theme`) to cycle through `Phosphor Green`, `TokyoNight`, `Catppuccin`, `Gruvbox`, `Everforest`, `Nord`, and `Dracula` in `themes.json`.
 
-## Highlights
+## Updating Content (`info.md`)
 
-- Terminal-style UI with a polished boot screen and window chrome
-- Section-based navigation for `home`, `about`, `skills`, `projects`, and `contact`
-- Dynamic theme switching powered by `themes.json`
-- Per-section border color variation for richer visual distinction
-- ASCII art hero treatment for the main introduction
-- Project cards with supporting imagery and responsive side panels
-- Mobile-friendly layout that adapts without losing the terminal aesthetic
+All profile details, `fastfetch` rows, ASCII art, custom commands, and projects are loaded from `info.md` — no code changes required:
 
-## Featured work
-
-The portfolio currently highlights:
-
-- **AeroScan** — aerial imagery analysis and geospatial processing
-- **CTF Platform** — cloud infrastructure and security challenge deployment
-- **ModelGate** — backend/API work in progress
+- **Profile & Specs**: Edit `# profile`, `## specs` (`- Label | Value`), and `## ascii`.
+- **Add a Project**: Add a `## my_project.md` block under `# projects` with `icon`, `tag`, `title`, `stack`, `github`, and `- bullet` lines. It automatically appears in `ls`, `cat`, and `Tab` completion.
+- **Add or Edit Commands**: Add a `## command_name` block under `# commands` with the output lines.
 
 ## Structure
 
-- `index.html` — page structure and content
-- `styles.css` — layout, typography, and theme styling
-- `script.js` — navigation, boot flow, and theme application
-- `themes.json` — theme definitions and border color mappings
-- `assets/` — project images and resume assets
+- `index.html` — Terminal shell, SVG CRT filter, and noise canvas
+- `styles.css` — CRT styling, layout, and retro cursor states
+- `script.js` — `info.md` parser, shell interpreter, CRT effects, and Web Audio SFX
+- `info.md` — Editable portfolio content, commands, and projects
+- `themes.json` — Colorscheme definitions
+- `assets/Resume.pdf` — Downloadable résumé
 
-## Design approach
+## Run Locally
 
-The UI is intentionally minimal, emphasizing clarity, contrast, and hierarchy. Content is framed as a modern command-line workspace, making it suitable for presenting technical experience, projects, and contact information in a way that feels both distinctive and professional.
+```bash
+python3 -m http.server 8080
+```
 
+Then open `http://localhost:8080`.
